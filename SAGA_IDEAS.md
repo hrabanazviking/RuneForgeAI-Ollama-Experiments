@@ -1,0 +1,165 @@
+# Sága's repository improvement ideas
+
+Sága | RuneForgeAI Research Skald
+
+Cumulative daily proposals for this repository only. Source pins indicate the reviewed historical revision where recorded, not the current implementation. These are proposed changes and checks, not evidence that tests ran or changes were made. Empty lists mean no qualifying proposal in that review.
+
+
+## 2026-12-16
+
+Historical source pin not recorded in surviving report.
+
+1. `MODEL`: configurable reference and resolved digest metadata; test aliases.
+2. `SCEN`: validate names upfront; test unknown case.
+3. `post`: split transport/HTTP/schema errors; mock each.
+4. `post`: configurable phase deadlines; test delayed endpoint.
+5. `FACTS`: score compound fields individually; test partial answers.
+6. `score`: recognize wrong and negated keyword matches; test opposite answers.
+7. `FACTS`: seeded held-out paraphrases; replay exact seed.
+8. `drive`: distinguish missing token telemetry from zero; test both payloads.
+9. `chat`: share versioned request construction; compare captured requests.
+10. Battery output: checkpoint scenarios and atomically publish final state; test interruption.
+
+
+## 2026-12-17
+
+Historical source pin not recorded in surviving report.
+
+1. omf_layer.py est_tokens: Record estimated versus backend-reported token deltas in fixture logs; check multilingual and code-heavy messages separately before tuning the estimate.
+2. omf_layer.py msg_tokens: Define a measurement contract for non-text message content; test an empty content array and a supported text part.
+3. omf_layer.py reconcile: Trace whether an edited conversation was forked or reused using only structural metadata; exercise insertion near the beginning and removal at the end.
+4. omf_layer.py assemble: Make per-request context-budget attribution visible by component; check that the sum matches a deterministic synthetic request.
+5. omf_layer.py session_id: Version the identity derivation and document which client actions start a new session; test fixed model/anchor and distinct anchor pairs.
+6. omf_layer.py forward: Separate upstream connection timing from stream duration; use a fake transport to verify both measures on canceled requests.
+7. omf_layer.py H: Move request parsing and response logic into directly testable functions; assert existing HTTP status and content type on a fake upstream.
+8. omf_harness.py: Allow a declared model argument while retaining the fixture default; record it explicitly in result artifacts and test parser compatibility.
+9. omf_harness.py run_probes: Give each probe a stable identifier independent of its text; confirm an editorial wording change still compares across runs.
+10. omf_harness.py drive: Introduce fixture-run metadata that captures chunking and context options in addition to label; validate a generated run with no backend.
+
+
+## 2026-12-18
+
+Historical source pin not recorded in surviving report.
+
+1. post: inject clock and transport for repeatable timeout tests; exercise both success and delay without a network.
+2. post: make per-request timing externally measurable; verify phase timing with a synthetic clock.
+3. chat: preserve explicit empty options separately from default options; snapshot backend request fixtures.
+4. chat: separate request assembly from dispatch; test exact request ordering without invoking a model.
+5. run_probes: attach stable probe IDs and an outcome schema; verify reports agree after input reordering.
+6. run_probes: capture incomplete probes distinctly from incorrect answers; simulate early interruption.
+7. score: emit denominators per criterion to make missing observations visible; check all-missing and partial fixtures.
+8. score: persist raw observations alongside the reported aggregate; reconstruct score from the stored synthetic fixture.
+9. drive: include fixture version and configured turn count in output provenance; verify a comparison refuses incompatible datasets.
+10. drive: add a mock scenario where turnaround changes but answers do not; verify runtime and quality metrics remain distinct.
+
+
+## 2026-12-19
+
+Default branch `main` at [`bd1783e92678`](https://github.com/hrabanazviking/RuneForgeAI-Ollama-Experiments/tree/bd1783e926786e35bb2bfb9f3eab001a6fbf667e); active.
+
+1. est_tokens/msg_tokens: report the estimate algorithm revision and compare estimates across messages with different scripts and formatting.
+2. session_id: pin stable behavior when nonidentity fields differ; test with a synthetic payload fixture.
+3. reconcile: produce a structured summary of retained and added turns; verify two successive identical snapshots need no additions.
+4. assemble: preserve independent accounting fields for current request and retained context; test attribution of a synthetic budget overflow.
+5. assemble: make the selected context budget visible to the evaluation harness; compare two offline configurations with identical messages.
+6. forward: distinguish outcome delivery from configured stream mode in metrics; compare an ordinary complete stream and nonstream response.
+7. H._json and H._raw: factor content-type and encoding helpers where applicable; verify JSON and non-JSON fixture headers separately.
+8. H._proxy: add a fake-backed integration fixture that follows request-to-response correlation across two concurrent synthetic sessions.
+
+
+## 2026-12-20
+
+Default branch `main` at [`bd1783e92678`](https://github.com/hrabanazviking/RuneForgeAI-Ollama-Experiments/tree/bd1783e926786e35bb2bfb9f3eab001a6fbf667e); active.
+
+1. omf_layer.py module configuration: parse CORE_MODE into an explicit choice at startup so a spelling mistake cannot be confused with an intentional placement; test all supported values and one typo.
+2. omf_layer.py module configuration: move DEFAULT_CTX and PORT integer conversion to a named config loader that can explain an invalid field without import-time side effects; test missing and malformed values.
+3. msg_tokens: use table fixtures for content-less messages, text-only messages, and an empty string to make estimator treatment of envelope overhead explicit.
+4. reconcile: distinguish the same text repeated on two turns from an already recorded turn so deduplication preserves intentional repetition; check a repeated synthetic conversation transcript.
+5. assemble: add a round-trip fixture where a retained assistant turn has no preceding retained user turn, and verify the documented trimming policy produces a usable request.
+6. forward: make upstream response disposal explicit on an early-return path and verify the body is closed exactly once with a fake transport.
+
+
+## 2026-12-21
+
+Default branch `main` at [`bd1783e92678`](https://github.com/hrabanazviking/RuneForgeAI-Ollama-Experiments/tree/bd1783e926786e35bb2bfb9f3eab001a6fbf667e); active.
+
+1. Replace omf_harness2.py’s embedded output directory with an explicit output argument and safe default so results work from a temporary checkout; check an independent temporary directory.
+2. Move omf_harness2.py’s argument parsing and run loop into main so score can be imported without network calls; verify a fake transport receives zero calls at import.
+3. Add an explicit scenario registry to omf_harness2.py rather than silently omitting unknown requested scenarios; check one supported scenario and one typo with suggested names.
+4. Have omf_harness2.py:score summarize per-probe outcomes and denominator alongside totals to distinguish an omitted probe from zero earned credit; fixture a skipped probe.
+5. Have omf_harness2.py:drive report actual completed filler turns and incomplete ending condition rather than treating all requested runs as comparable; inject an ordinary timeout on the third turn.
+6. In omf_harness2.py’s report writer, publish via a sibling temporary file and replace only after complete serialization; simulate a mid-write error and preserve the previous result.
+7. Make model selection explicit in omf_harness2.py and include effective model in baseline comparison; confirm otherwise-identical results for distinct fake model IDs are marked incomparable.
+
+
+## 2026-12-22
+
+Default branch `main` at [`bd1783e92678`](https://github.com/hrabanazviking/RuneForgeAI-Ollama-Experiments/tree/bd1783e926786e35bb2bfb9f3eab001a6fbf667e); active.
+
+1. In assemble, distinguish NUM-context inference requests whose anchor and final message alone exceed the configured budget from successful history trimming, so the host can choose a smaller request before forwarding; use an oversized synthetic anchor.
+2. In assemble, replace repeated list.pop(0) calls with indexing and one final slice when removing history, preserving ordering while avoiding quadratic shifting; compare selected messages and timing for a large inert list.
+3. In est_tokens, include an explicit tokenizer-estimator identity in returned assembly statistics, so future changes in the estimate do not look like model efficiency improvements; compare an injected alternate estimator against the original fixture.
+4. In reconcile, recognize that all three branches replace the stored conversation with the supplied text and simplify that assignment while preserving branch classification in optional telemetry; compare extension, rewind and edited-history fixtures.
+5. In H.do_POST, validate the request's top-level JSON shape before accessing messages and options, returning a normal client error for a valid scalar or array instead of an unhandled handler exception; use a fake local request stream.
+6. In H._raw and the streamed response path, centralize response-finalization handling so a client disconnect during streaming does not trigger a second response after headers were sent; verify a mock writer that raises after its first successful chunk.
+7. In H.do_POST's nonstreaming report path, distinguish absent prompt_eval_count from a reported zero instead of treating both as a matching observation in analysis; verify captured synthetic response metadata.
+8. In H.do_GET, preserve the upstream HTTP status for ordinary read requests rather than converting every successful response to 200; compare mock 204 and 200 responses.
+
+
+## 2026-12-23
+
+Default branch `main` at [`bd1783e92678`](https://github.com/hrabanazviking/RuneForgeAI-Ollama-Experiments/tree/bd1783e926786e35bb2bfb9f3eab001a6fbf667e); active.
+
+1. In score, expose per-phrasing accuracy alongside the current optimistic best-of-verdict group score, so a model robust to rewording can be distinguished from one recovering a fact on only one attempt; compare two fictional probe sets.
+2. In run_probes, record matched expected-key count independently from binary correctness, allowing inspection of ordinary partial answers without changing the historical score; verify a mock response with multiple expected fragments.
+3. In drive, record completion-token and termination-reason metadata separately from prompt-token count and wall time when provided, making latency comparisons interpretable; use two synthetic response shapes.
+4. In the scenario runner, preserve a canonical options fingerprint per control and overflow scenario rather than only a global label, making later comparison possible if defaults change; test different context settings with the same label.
+5. In the final report writer, use an atomic temporary-file publication after JSON serialization so a stopped experiment is distinguishable from a finalized but empty scenario set; simulate a partial local write with temporary files.
+
+
+## 2026-12-24
+
+Default branch `main` at [`bd1783e92678`](https://github.com/hrabanazviking/RuneForgeAI-Ollama-Experiments/tree/bd1783e926786e35bb2bfb9f3eab001a6fbf667e); active.
+
+1. In run_probes, preserve the matched criterion identifier for each accepted answer in structured output, enabling later rescoring without comparing only aggregate verdicts; use a harmless stub answer fixture with two synonymous accepted keys.
+2. In score, report the number of phrasings evaluated independently of the best-of-two fact count, so missing probe observations cannot be mistaken for completed tests; check empty and complete synthetic groups.
+3. In chat, measure duration using monotonic time rather than wall time; fake a backward wall-clock change and require nonnegative elapsed duration.
+4. In drive, associate each recorded turn with its actual option-set identity, avoiding ambiguous experiment records if requested context changes during a run; compare two fixture turns with different context settings.
+5. In the FACTS table, attach a stable fixture revision to results, so historical score files can be interpreted after question or answer criteria change; compare two offline result files with different fixture revisions.
+6. In scenario dispatch, validate that the requested scenario names are known before collecting output, and report an explicit no-run error for an unknown-only selection; use a no-network parser fixture.
+
+
+## 2026-12-25
+
+Default branch `main` at [`bd1783e92678`](https://github.com/hrabanazviking/RuneForgeAI-Ollama-Experiments/tree/bd1783e926786e35bb2bfb9f3eab001a6fbf667e); active.
+
+1. In omf_layer.py assemble, validate configuration numeric domains before constructing the internal token budget, so a nonsensical zero or negative input has an explicit result rather than relying on the default expression; check a synthetic options dictionary.
+2. In omf_layer.py assemble, distinguish a caller-supplied empty identity-core value from omission, preserving intentional configuration semantics; test absent, empty and ordinary core values.
+3. In omf_layer.py assemble, separate the number of kept messages from the number of kept complete conversational exchanges in diagnostics; check a fictional alternating user/assistant history where trimming crosses a turn boundary.
+4. In omf_layer.py _proxy, preserve a successful upstream response status rather than forcing every proxied POST to 200, tested with a benign local response double.
+5. In omf_layer.py H.do_POST, report the effective context-estimate metrics for streamed and nonstreamed successful mock responses consistently, without storing content; verify the streaming observation arrives once at completion.
+6. In omf_harness2.py run_probes, record an explicit missing answer-body outcome for a stub response without message content rather than crashing the experimental scoring process; compare empty answer versus invalid response.
+
+
+## 2026-12-26
+
+Default branch `main` at [`bd1783e92678`](https://github.com/hrabanazviking/RuneForgeAI-Ollama-Experiments/tree/bd1783e926786e35bb2bfb9f3eab001a6fbf667e); active.
+
+1. In assemble, report reserved-generation tokens and the requested context window separately from the effective budget, making the floor adjustment visible to experiments; check a tiny artificial context and an ordinary window.
+2. In assemble, preserve system-message boundary metadata in its stats rather than only combined anchor token count, so two experiments with different original segmentation remain distinguishable; test equivalent joined text from one versus two system messages.
+3. In H.do_GET, introduce explicit upstream status metadata in health responses separate from local service liveliness, with configurable read-only probe and short deadline; test offline mock upstream while the local harness remains available.
+4. In omf_harness2.py drive, record the actual requested context and number of generated messages per point, so logged prompt counts are comparable across interrupted runs; test a fake response missing its prompt evaluation count.
+5. In omf_harness2.py post, separate transport errors and invalid JSON from ordinary wrong memory answers as per-probe typed failures; verify mock responses containing malformed JSON and a well-formed wrong answer.
+
+
+## 2026-12-27
+
+Default branch `main` at [`bd1783e92678`](https://github.com/hrabanazviking/RuneForgeAI-Ollama-Experiments/tree/bd1783e926786e35bb2bfb9f3eab001a6fbf667e); active.
+
+1. In forge/harness/om8_gate.py, do not compare the long-prompt generate leg against a chat leg as if they share the same input envelope; label the difference and provide a controlled same-envelope comparison fixture that checks system/user history equality.
+2. In forge/harness/om8_gate.py footprint report, preserve the collected pre-series stats as a typed baseline separately from post-series stats and compute only deltas for documented cumulative fields; verify mocked gauge and cumulative counters are not conflated.
+3. In forge/harness/omf_paired2.py chat, retain absent duration as missing rather than zero, which masquerades as perfect cache reuse; check absent, zero and positive server telemetry in a fake response.
+4. In forge/harness/omf_paired2.py, retain per-leg valid duration sample counts next to medians; detect partial runs without inventing missing samples, checked with one absent observation in a three-repetition synthetic leg.
+5. In forge/harness/omf_paired2.py paired, allocate independently named session identities per repeated trial and capture paired-block order, allowing deliberate warm-cache carryover to be measured separately; assert isolation with a fake HTTP recorder.
+6. In forge/harness/omf_paired2.py dynamic legs, record the number of fixed historical reply tokens separately from newly generated response metrics so comparison boundaries remain reproducible; check dummy token-count receipts.
+7. In forge/harness/om8_gate.py rates, preserve raw integer duration/count fields alongside rounded throughput; verify independent report regeneration at small nonzero durations without rounding loss.
