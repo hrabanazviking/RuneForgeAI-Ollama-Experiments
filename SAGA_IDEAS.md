@@ -163,3 +163,17 @@ Default branch `main` at [`bd1783e92678`](https://github.com/hrabanazviking/Rune
 5. In forge/harness/omf_paired2.py paired, allocate independently named session identities per repeated trial and capture paired-block order, allowing deliberate warm-cache carryover to be measured separately; assert isolation with a fake HTTP recorder.
 6. In forge/harness/omf_paired2.py dynamic legs, record the number of fixed historical reply tokens separately from newly generated response metrics so comparison boundaries remain reproducible; check dummy token-count receipts.
 7. In forge/harness/om8_gate.py rates, preserve raw integer duration/count fields alongside rounded throughput; verify independent report regeneration at small nonzero durations without rounding loss.
+
+## 2026-12-28
+
+Default branch `main` at [`15c0aac3f32e`](https://github.com/hrabanazviking/RuneForgeAI-Ollama-Experiments/tree/15c0aac3f32e599dd90b86ade2b8cf0061efe877); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Read-only static source/proposal review at pinned head; cumulative SAGA_IDEAS.md checked; no execution.
+
+1. In forge/harness/omf_paired2.py chat, use monotonic wall-time measurement separate from wall-clock timestamps; mocked clock rollback during a request must not produce negative elapsed time.
+2. In forge/harness/omf_paired2.py module tail, move executable experiments under main and support explicit output directory instead of a machine-specific absolute path; import under a fake transport and assert no request or output is created.
+3. In forge/harness/omf_paired2.py REPS parsing, reject zero or negative repetitions with a clear usage error before transport calls; check zero, negative and positive synthetic argument sets.
+4. In forge/harness/omf_paired2.py post, record unmeasured rewarm requests in an auxiliary precondition receipt instead of discarding their timing/status; replay fake failure in the rewarm call and prevent the next edit leg from looking comparable.
+5. In forge/harness/omf_paired2.py dyn, capture exact history count and digest after each appended fixed reply so the two placement strategies can be compared without displaying raw message body; fake recorder tests identical historical hashes where expected.
+
+Limitations: No tests run, no edits. Limited to inspected files and no padding to ten.
