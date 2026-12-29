@@ -177,3 +177,22 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Read-only sta
 5. In forge/harness/omf_paired2.py dyn, capture exact history count and digest after each appended fixed reply so the two placement strategies can be compared without displaying raw message body; fake recorder tests identical historical hashes where expected.
 
 Limitations: No tests run, no edits. Limited to inspected files and no padding to ten.
+
+## 2026-12-29
+
+Default branch `main` at [`d68d6c3d2ccc`](https://github.com/hrabanazviking/RuneForgeAI-Ollama-Experiments/tree/d68d6c3d2cccf4ba3215d848e5184e1ce3ea8306); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: forge/layer/omf_layer_v3.py and omf_harness2.py; cumulative ledger.
+
+1. In forge/layer/omf_layer_v3.py get_session and assemble, serialize mutations per session rather than globally sharing an unguarded mutable session with threaded handlers; test two concurrent synthetic turns on one session.
+2. In omf_layer_v3.py session_id, include the resolved model identity in explicit-session state compatibility, so changing models cannot inherit incompatible token estimates; test a fake session across two model IDs.
+3. In omf_layer_v3.py get_session, introduce bounded idle session eviction with an explicit eviction receipt and retained-byte accounting; verify synthetic sessions are reclaimed without claiming durable memory.
+4. In omf_layer_v3.py ledger_apply, model fact identity separately from subject label where distinct relations on one entity should coexist; test fictional name and residence facts that were previously competing.
+5. In omf_layer_v3.py memory_band_text, measure fact lines and summary duplication separately and make repetition configurable; verify identical evidence retention under a toy token budget.
+6. In omf_layer_v3.py H.do_POST, validate content length and parsed payload shape before invoking assemble; test mocked non-object JSON and an ordinary empty-message request.
+7. In omf_layer_v3.py H.do_POST streaming branch, record terminal usage or explicitly unknown usage in LAST_STATS rather than retaining a preceding turn's report; test a synthetic streamed final record with usage and missing terminal record.
+8. In omf_layer_v3.py H.do_POST, distinguish an upstream failure before response headers from a midstream failure after headers, preventing a second HTTP status emission; test an iterator raising after one line.
+9. In omf_layer_v3.py H.do_GET proxied route, retain upstream response status as well as media type; simulated 204 and 200 responses should differ in returned status.
+10. In omf_layer_v3.py H._raw, close or drop a disconnected recipient without treating a socket-write exception as a fresh upstream request error; test a fake write that raises after headers.
+
+Limitations: Static proposal-only review; no tests run. Fewer than ten where additional distinct evidence was insufficient.
