@@ -196,3 +196,44 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: forge/l
 10. In omf_layer_v3.py H._raw, close or drop a disconnected recipient without treating a socket-write exception as a fresh upstream request error; test a fake write that raises after headers.
 
 Limitations: Static proposal-only review; no tests run. Fewer than ten where additional distinct evidence was insufficient.
+
+
+## 2026-12-30
+
+Default branch `main` at [`5846b9803319`](https://github.com/hrabanazviking/RuneForgeAI-Ollama-Experiments/tree/5846b9803319c2a6fa8116bf3236c13c361f5499); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static pinned-source review of forge/harness/omf_paired2.py; README and cumulative dated SAGA_IDEAS.md compared including December 29. No execution. Second sample: forge/layer/omf_layer_v3.py. Compared prior ledger for these symbols.
+
+1. **forge/harness/omf_paired2.py chat** — Retain missing prompt_eval_duration as null, separate from measured zero; record completeness per leg.
+   - Payoff: Prevent missing telemetry appearing as cache floor.
+   - Check: Fake response omitting duration and a genuine zero.
+2. **forge/harness/omf_paired2.py chat** — Use monotonic perf_counter for wall duration, preserving UTC wall timestamp separately.
+   - Payoff: Clock changes no longer bias latency.
+   - Check: Inject wall clock rollback during fake request.
+3. **forge/harness/omf_paired2.py paired** — Capture the re-warm response in its own labeled receipt rather than discarding it.
+   - Payoff: Verify edit-leg precondition independently.
+   - Check: Mock failed or unexpectedly slow rewarm.
+4. **forge/harness/omf_paired2.py med** — Report valid denominator per median and dispersion, not just central value.
+   - Payoff: Distinguish sparse from stable measurements.
+   - Check: Toy rows with missing value and outlier.
+5. **forge/harness/omf_paired2.py paired** — Add a run-order/cold-cache evidence field and configurable fresh session identity per repetition.
+   - Payoff: Expose carryover between nominal warm legs.
+   - Check: Fake repeated sequence with different session IDs.
+6. **forge/harness/omf_paired2.py results** — Make layer mode an explicit Boolean CLI argument rather than substring of label; include in receipt.
+   - Payoff: Decouple presentation label from execution behavior.
+   - Check: Fixture label containing layer but selecting stock.
+7. **forge/layer/omf_layer_v3.py reconcile** — Replace identical branch assignments with explicit diagnostic class (append, truncate, divergent) and unit-test each prior-prefix case.
+   - Payoff: Make currently implicit conversation revision visible.
+   - Check: Toy histories differing by append, removal and edit.
+8. **forge/layer/omf_layer_v3.py assemble** — Report fixed-token budget overflow separately from history-shedding outcome if anchor plus final turn alone exceed budget.
+   - Payoff: Distinguish impossible budget from successful compaction.
+   - Check: Synthetic long fixed anchor/final input.
+9. **forge/layer/omf_layer_v3.py assemble** — Include dynamic-band token estimate before shedding so budget admission accounts for every emitted component.
+   - Payoff: Avoid late over-budget after history shedding.
+   - Check: Synthetic long dynamic context and short history.
+10. **forge/layer/omf_layer_v3.py H.do_POST** — Name reused_est as approximate and include measurement availability rather than treating estimated and upstream token units as equal.
+   - Payoff: Prevent misleading cache performance inference.
+   - Check: Mock response returning missing, greater-than-estimate and plausible counts.
+
+Coverage note: Ten qualifying proposals; bounded sample, no execution.
+
