@@ -237,3 +237,25 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static pinned
 
 Coverage note: Ten qualifying proposals; bounded sample, no execution.
 
+
+
+## 2026-12-31
+
+Default branch `main` at [`8a097b3275b5`](https://github.com/hrabanazviking/RuneForgeAI-Ollama-Experiments/tree/8a097b3275b5d497caec6ba2d65a1d91def096fb); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **forge/harness/omf_paired2.py SESSION** — Use a run identifier independent of second-resolution start time
+   - Payoff: Avoids accidental cache session collisions
+   - Check: Two synthetic runs launched at equal timestamps
+2. **forge/harness/om8_gate.py footprint_100turn** — Store per-turn success and elapsed samples alongside end-state aggregate
+   - Payoff: Shows whether overhead changes over the series
+   - Check: Mock three-turn run with increasing duration
+3. **forge/harness/om8_gate.py rates** — Validate negative or nonintegral duration/count fields before computing rates
+   - Payoff: Avoids nonsensical throughput from provider telemetry
+   - Check: Mock negative duration and valid counts
+4. **forge/harness/om8_gate.py output** — Publish report through a temporary same-directory file followed by atomic replacement
+   - Payoff: Preserves last complete measurement on interruption
+   - Check: Fake writer failure midway
+
+Coverage note: 4 qualifying public proposals; bounded sample, no code changes or tests executed.
