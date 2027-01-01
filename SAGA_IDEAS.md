@@ -259,3 +259,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Fake writer failure midway
 
 Coverage note: 4 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `main` at [`ce5cb9f73088`](https://github.com/hrabanazviking/RuneForgeAI-Ollama-Experiments/tree/ce5cb9f73088ed85c3f2eb3e2ff98c0c8826b559); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **forge/harness/omf_paired2.py chat** — Monotonic wall timing: Use a monotonic elapsed clock for local request duration while keeping separate wall-clock start metadata.
+   - Payoff: Prevents clock changes distorting elapsed benchmark.
+   - Check: Fake clock reverses wall time mid-call..
+2. **forge/harness/omf_paired2.py paired** — Raw timing precision: Retain server duration in original nanoseconds alongside formatted milliseconds for downstream median analysis.
+   - Payoff: Avoids quantization misleading cache-floor comparison.
+   - Check: Sub-millisecond synthetic timings retain order..
+3. **forge/harness/omf_paired2.py results** — Qualified model identity: Record runner/model version or immutable digest from a supplied fixture manifest, not only mutable tag.
+   - Payoff: Makes paired comparison reusable.
+   - Check: Two toy manifests share tag but differ digest..
+4. **forge/harness/omf_paired2.py dyn** — Pair dynamic turn IDs: Use stable per-turn identifiers and history digest so dynamic front/tail trials can be aligned without textual excerpts.
+   - Payoff: Helps audit comparable prompts.
+   - Check: Toy reordered turn records rejected as mismatched..
+5. **forge/harness/omf_paired2.py paired** — Rewarm timing receipt: Record discarded warm-up/rewarm leg timing separately from measured legs.
+   - Payoff: Shows hidden preparation cost without distorting metric.
+   - Check: Fake timer records one extra rewarm per repetition..
+6. **forge/harness/om8_gate.py rates** — Validate measurement units: Define accepted count and duration domain and report invalid provider timing rather than computing rate from it.
+   - Payoff: Improves benchmark evidence integrity.
+   - Check: Mock missing, negative and finite positive metrics..
+7. **forge/harness/om8_gate.py out** — Backend route comparison labels: Record actual endpoint route and request-shape identity for stock/layer long-prompt legs.
+   - Payoff: Readers can distinguish different API formats.
+   - Check: Fake generate/chat routes yield explicit separate fields..
+8. **forge/harness/om8_gate.py multiturn loops** — Response-length accounting: Log per-turn response character length or digest beside token counts while avoiding copying content.
+   - Payoff: Clarifies diverging prompt histories.
+   - Check: Synthetic replies differing in length..
+9. **forge/harness/om8_gate.py footprint_100turn** — Baseline/delta resource receipt: Include initial and final reported stats as separate fields plus available delta units.
+   - Payoff: Shows change rather than only final state.
+   - Check: Two fake resource samples and missing metric..
+10. **forge/harness/om8_gate.py out** — Transactional report save: Write report to temporary sibling then rename after final validation, preserving existing result on failure.
+   - Payoff: Prevents partial benchmark records.
+   - Check: Mock writer fails before finalization..
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
